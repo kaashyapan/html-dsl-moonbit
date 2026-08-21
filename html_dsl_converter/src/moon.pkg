@@ -1,0 +1,14 @@
+import {
+  "kaashyapan/html_dsl/html" @h,
+  "kaashyapan/html_dsl/svg",
+  "bobzhang/html_parser",
+  "moonbitlang/parser/fmt",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "+all"
+
+options(
+  link: { "js": { "format": "esm", "exports": [ "convert_html" ] } },
+)
