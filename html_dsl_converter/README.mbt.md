@@ -4,6 +4,8 @@ Function to parse html string and convert it into the MoonBit Html DSL
 
 Hosted on [html-dsl-moonbit.sunder-narayanaswamy.workers.dev](https://html-dsl-moonbit.sunder-narayanaswamy.workers.dev)
 
+For use with [https://mooncakes.io/docs/kaashyapan/html_dsl](https://mooncakes.io/docs/kaashyapan/html_dsl)
+
 ---
 
 ## Installation
