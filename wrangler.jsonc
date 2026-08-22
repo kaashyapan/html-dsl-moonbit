@@ -13,7 +13,7 @@
 		"binding": "ASSETS",
 	},
 	"vars": {
-		"BASEPATH": "/src",
+		"BASEPATH": "",
 	},
 	"env": {
 		"dev": {
@@ -21,7 +21,7 @@
 				"BASEPATH": "/src",
 			},
 		},
-		"production": {
+		"prod": {
 			"vars": {
 				"BASEPATH": "",
 			},

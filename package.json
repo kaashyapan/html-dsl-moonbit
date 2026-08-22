@@ -4,10 +4,10 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "vite",
+		"dev": "CLOUDFLARE_ENV=dev vite dev",
 		"build": "vite build",
 		"preview": "bun run build && vite preview",
-		"deploy": "bun run build && wrangler deploy",
+		"deploy": "wrangler deploy",
 		"test": "vitest",
 		"moonbit": "moon -C ./html_dsl_converter build --target js --release",
 		"cf-typegen": "wrangler types"
@@ -17,8 +17,6 @@
 		"@cloudflare/vitest-pool-workers": "^0.12.4",
 		"@tailwindcss/vite": "^4.3.3",
 		"basecoat-css": "^1.0.2",
-		"codejar": "^4.3.0",
-		"highlight.js": "^11.11.2",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^5.5.2",
 		"vite": "^7",

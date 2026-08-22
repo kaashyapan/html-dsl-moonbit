@@ -4,9 +4,7 @@ export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
 		const base_path = env.BASEPATH ?? '';
-		const html_plh = `
-			Html
-		`
+		const html_plh = `Html`
 		const moonbit_plh = "MoonBit"
 
 		switch (url.pathname) {
@@ -22,7 +20,7 @@ export default {
 					    <meta name="description" content="Convert HTML to MoonBit DSL" />
 
 					    <meta name="author" content="fastbit.dev" />
-					    <meta name="keywords" content="HTML DSl to MoonBit" />
+					    <meta name="keywords" content="HTML DSL to MoonBit" />
 					    <link rel="stylesheet" href="${base_path}/app.css" />
 					</head>
 
@@ -32,34 +30,47 @@ export default {
 
 					        <!-- Header -->
 					        <div class="mb-4 text-center shrink-0">
-					            <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Convert Html to MoonBit DSL</h1>
-								      <a href="https://mooncakes.io/docs/kaashyapan/html_dsl_converter@0.1.0" class="text-muted-foreground mt-1 text-sm">
-												html_dsl_converter on Github
-								      </a>
-
+					            <h1 class="flex gap-2 items-center justify-center text-3xl sm:text-4xl font-semibold tracking-tight">
+												<span>Html</span>
+												<svg width="24" height="24"  viewBox="0 0 24 24"  fill="none"  xmlns="http://www.w3.org/2000/svg">
+												  <path
+												    d="M15.0378 6.34317L13.6269 7.76069L16.8972 11.0157L3.29211 11.0293L3.29413 13.0293L16.8619 13.0157L13.6467 16.2459L15.0643 17.6568L20.7079 11.9868L15.0378 6.34317Z"
+												    fill="currentColor"
+												  />
+												</svg>
+												<span>MoonBit</span>
+											</h1>
+											<div class="w-full flex flex-row gap-4 justify-center text-primary">
+									      <a href="https://mooncakes.io/docs/kaashyapan/html_dsl_converter" class="text-muted-foreground mt-1 text-sm">
+													Mooncakes
+									      </a>
+									      <a href="https://github.com/kaashyapan/html-dsl-moonbit" class="text-muted-foreground mt-1 text-sm">
+													Github
+									      </a>
+											</div>
 					        </div>
 
 					        <!-- Textarea Grid -->
 					        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 flex-1 min-h-0">
 
 					            <!-- Card 1 -->
-					            <form id="html-form" class="flex flex-col min-h-0">
+					            <form id="html-form" class="relative w-full flex flex-col min-h-0">
 					                <div class="p-4 sm:p-5 flex flex-col flex-1 min-h-0">
-					                    <textarea id="text-html" required class="textarea w-full flex-1 min-h-0 resize-none font-mono" placeholder="${html_plh}"></textarea>
+					                    <textarea id="text-html" required class="textarea w-full flex-1 text-left  min-h-0 resize-none font-mono border-0 focus:outline-none focus:ring-0 focus:border-transparent" placeholder="${html_plh}"></textarea>
 					                </div>
-					                <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
-					                    <button class="btn" type="submit">Convert</button>
-					                </div>
+					                <button type="submit" class="absolute right-0 top-0 m-4 md:m-8 z-50">
+														<i class="gg-arrow-right-o"></i>
+					                </button>
 					            </form>
 
 					            <!-- Card 2 -->
-					            <form id="moonbit-form" class="flex flex-col min-h-0">
+					            <form id="moonbit-form" class="relative w-full flex flex-col min-h-0">
 					                <div class="p-4 sm:p-5 flex flex-col flex-1 min-h-0">
-					                    <textarea id="text-moonbit" class="textarea w-full flex-1 min-h-0 resize-none font-mono" placeholder="${moonbit_plh}""></textarea>
+					                    <textarea id="text-moonbit" class="textarea w-full flex-1 min-h-0 resize-none font-mono border-0 focus:outline-none focus:ring-0 focus:border-transparent" placeholder="${moonbit_plh}"></textarea>
 					                </div>
-					                <div class="flex flex-col sm:flex-row justify-center gap-3 mt-8">
-					                    <button class="btn" type="submit">Copy</button>
-					                </div>
+					                <button type="submit" class="absolute right-0 top-0 m-4 md:m-8 z-50">
+														<i class="gg-copy"></i>
+					                </button>
 					            </form>
 					        </div>
 					    </div>
