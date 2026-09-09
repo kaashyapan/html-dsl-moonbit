@@ -104,7 +104,17 @@ fn convert_element(node : Node) -> @h.Html {
       _ => children.push(convert_node(child))
     }
   }
-  @h.node(node.name(), convert_attrs(node), children)
+  match node.name() {
+    "div" => convert_div(node, children)
+    "p" => convert_p(node, children)
+    "i" => convert_i(node, children)
+    "section" => convert_section(node, children)
+    "span" => convert_span(node, children)
+    "table" => convert_table(node, children)
+    "a" => convert_a(node, children)
+    "img" => convert_img(node, children)
+    _ => @h.node(node.name(), convert_attrs(node.attrs()), children)
+  }
 }
 
 ///|
@@ -149,7 +159,7 @@ fn convert_svg_element(node : Node) -> @h.Html {
     "use" => @svg.use_(attrs~, children~)
     "title" => @svg.title(attrs~, children)
     "desc" => @svg.desc(attrs~, children)
-    _ => @h.node(node.name(), convert_attrs(node), children)
+    _ => @h.node(node.name(), convert_attrs(node.attrs()), children)
   }
 }
 
@@ -232,7 +242,7 @@ fn svg_attr_from(name : String, value : String) -> @svg.SvgAttr {
 ///|
 /// Join the direct text content of an element, skipping non-text children.
 fn text_data(node : Node) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder()
   for child in node.children() {
     if child.kind() == NodeKind::Text {
       buf.write_string(child.data())
@@ -245,9 +255,9 @@ fn text_data(node : Node) -> String {
 /// Convert the attribute map of an element to DSL attributes.
 /// `None` values are valueless (boolean) attributes; anything else becomes a
 /// generic `Prop`.
-fn convert_attrs(node : Node) -> Array[@h.Attr] {
+fn convert_attrs(attrs_map : Map[String, String?]) -> Array[@h.Attr] {
   let attrs : Array[@h.Attr] = []
-  for name, value in node.attrs() {
+  for name, value in attrs_map {
     match value {
       Some(v) => attrs.push(@h.Attr::Prop(name, v))
       None => attrs.push(boolean_attr(name))

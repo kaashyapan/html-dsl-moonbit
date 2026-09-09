@@ -14,7 +14,7 @@
 /// only ever *removes* whitespace, never other characters.
 fn minify_html(html : String) -> String {
   let n = html.length()
-  let buf = StringBuilder::new(size_hint=n)
+  let buf = StringBuilder(size_hint=n)
   let mut i = 0
   // Whether the most recently written character was the '>' of a tag.
   // Used to detect whitespace sitting between two tags.
@@ -39,7 +39,7 @@ fn minify_html(html : String) -> String {
     if j < end && html[j] == '/' {
       j = j + 1
     }
-    let name_buf = StringBuilder::new()
+    let name_buf = StringBuilder()
     while j < end {
       let c = html[j]
       if (c >= 'a' && c <= 'z') ||

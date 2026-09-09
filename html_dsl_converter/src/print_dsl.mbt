@@ -98,7 +98,7 @@ fn print_element(
 /// the generic `node` builder.
 fn print_script(attrs : Array[@h.Attr], children : Array[@h.Html]) -> String {
   if attrs.is_empty() {
-    let body = StringBuilder::new()
+    let body = StringBuilder()
     let mut ok = true
     for child in children {
       match child {
@@ -147,7 +147,7 @@ fn print_script(attrs : Array[@h.Attr], children : Array[@h.Html]) -> String {
 /// Print a `<title>` element as `title("...")` when its content is plain text.
 fn print_title(attrs : Array[@h.Attr], children : Array[@h.Html]) -> String {
   if attrs.is_empty() {
-    let body = StringBuilder::new()
+    let body = StringBuilder()
     let mut ok = true
     for child in children {
       match child {
@@ -290,9 +290,9 @@ fn tag_shape(tag : String) -> TagShape? {
     | "tfoot"
     | "thead"
     | "tr"
-    | "ul" => Some({ name: tag, args: standard, children: true, required: [] })
+    | "ul" => Some({ name: tag, args: standard, children: true, required: [], })
     "main" =>
-      Some({ name: "main_", args: standard, children: true, required: [] })
+      Some({ name: "main_", args: standard, children: true, required: [], })
     "a" =>
       Some({
         name: "a",
@@ -324,7 +324,7 @@ fn tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "body" =>
-      Some({ name: "body", args: ["attrs"], children: true, required: [] })
+      Some({ name: "body", args: ["attrs"], children: true, required: [], })
     "button" =>
       Some({
         name: "button",
@@ -347,7 +347,7 @@ fn tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "colgroup" =>
-      Some({ name: "colgroup", args: ["attrs"], children: true, required: [] })
+      Some({ name: "colgroup", args: ["attrs"], children: true, required: [], })
     "details" =>
       Some({
         name: "details",
@@ -677,7 +677,7 @@ fn is_void_tag(tag : String) -> Bool {
 ///|
 /// Escape a string as a MoonBit string literal, including the quotes.
 fn str_lit(s : String) -> String {
-  let buf = StringBuilder::new(size_hint=s.length() + 2)
+  let buf = StringBuilder(size_hint=s.length() + 2)
   buf.write_char('"')
   s
   .iter()
@@ -718,7 +718,7 @@ fn svg_tag_shape(tag : String) -> TagShape? {
         children: true,
         required: [],
       })
-    "g" => Some({ name: "g", args: ["attrs"], children: true, required: [] })
+    "g" => Some({ name: "g", args: ["attrs"], children: true, required: [], })
     "rect" =>
       Some({
         name: "rect",
@@ -762,7 +762,12 @@ fn svg_tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "path" =>
-      Some({ name: "path", args: ["d", "attrs"], children: false, required: [] })
+      Some({
+        name: "path",
+        args: ["d", "attrs"],
+        children: false,
+        required: [],
+      })
     "text" =>
       Some({
         name: "text",
@@ -778,7 +783,7 @@ fn svg_tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "defs" =>
-      Some({ name: "defs", args: ["attrs"], children: true, required: [] })
+      Some({ name: "defs", args: ["attrs"], children: true, required: [], })
     "linearGradient" =>
       Some({
         name: "linear_gradient",
@@ -808,7 +813,12 @@ fn svg_tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "mask" =>
-      Some({ name: "mask", args: ["id", "attrs"], children: true, required: [] })
+      Some({
+        name: "mask",
+        args: ["id", "attrs"],
+        children: true,
+        required: [],
+      })
     "use" =>
       Some({
         name: "use_",
@@ -817,9 +827,9 @@ fn svg_tag_shape(tag : String) -> TagShape? {
         required: [],
       })
     "title" =>
-      Some({ name: "title", args: ["attrs"], children: true, required: [] })
+      Some({ name: "title", args: ["attrs"], children: true, required: [], })
     "desc" =>
-      Some({ name: "desc", args: ["attrs"], children: true, required: [] })
+      Some({ name: "desc", args: ["attrs"], children: true, required: [], })
     _ => None
   }
 }
